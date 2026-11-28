@@ -1,9 +1,19 @@
 import React from "react";
 import WeatherIcon from "../UtilityComponents/WeatherIcon";
-import { Card, CardHeader, Skeleton, Typography } from "@mui/material";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  Skeleton,
+  Typography,
+} from "@mui/material";
 import { wmoCodes } from "../../common/constants";
 
-export default function CurrentConditionCard({ code, isLoading, isForecast=false }) {
+export default function CurrentConditionCard({
+  code,
+  isLoading,
+  isForecast = false,
+}) {
   if (isLoading) {
     return (
       <Card sx={{ textAlign: "center", height: "100%" }}>
@@ -18,11 +28,23 @@ export default function CurrentConditionCard({ code, isLoading, isForecast=false
 
   return (
     <Card id="current-condition-card" sx={{ textAlign: "center" }}>
-      <CardHeader title={<Typography sx={{fontWeight:'bold'}} variant="h4">{isForecast?'Expected Conditions':'Current Conditions'}</Typography>} />
-      <WeatherIcon id="condition-icon" code={code} size={200} />
-      <Typography variant="h5" sx={{fontWeight:'bold'}} idf="condition-text">
-        {wmoCodes[code] || `Unknown weather code ${code}`}
-      </Typography>
+      <CardHeader
+        title={
+          <Typography sx={{ fontWeight: "bold" }} variant="h4">
+            {isForecast ? "Expected Conditions" : "Current Conditions"}
+          </Typography>
+        }
+      />
+      <CardContent>
+        <WeatherIcon id="condition-icon" code={code} size={200} />
+        <Typography
+          variant="h5"
+          sx={{ fontWeight: "bold" }}
+          idf="condition-text"
+        >
+          {wmoCodes[code] || `Unknown weather code ${code}`}
+        </Typography>
+      </CardContent>
     </Card>
   );
 }

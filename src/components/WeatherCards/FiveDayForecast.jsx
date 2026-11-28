@@ -1,6 +1,7 @@
 import {
   Card,
   CardActionArea,
+  CardContent,
   CardHeader,
   Grid,
   Skeleton,
@@ -23,9 +24,8 @@ export default function FiveDayForecast({
   rainChances,
   isLoading,
   sunsets,
-  sunrises
+  sunrises,
 }) {
-
   const navigate = useNavigate();
 
   function getSkeleton() {
@@ -85,59 +85,76 @@ export default function FiveDayForecast({
 
   return (
     <Card id="forecast-card" sx={{ paddingBottom: "1rem" }}>
-      <CardHeader align="center" title={<Typography sx={{fontWeight:'bold'}} variant="h4">5 Day Forecast</Typography>} />
-      <Grid
-        container
-        direction={"row"}
-        sx={{ justifyContent: "center", alignItems: "stretch" }}
-        spacing={1}
-      >
-        {days?.map((day, idx) => {
-          const [year, month, date] = day.split("-").map(Number);
-          return (
-            <ThemeProvider key={day} theme={getTheme(conditions[idx])}>
-              <Grid size={2}>
-                <Card
-                  id={`weather-card-day-${idx}`}
-                  variant="outlined"
-                  sx={{
-                    textAlign: "center",
-                    height: "100%",
-                    overflowWrap: "break-word",
-                    hyphens: "auto",
-                    borderColor: "black",
-                    borderWidth: "1px",
-                  }}
-                >
-                  <CardActionArea onClick={()=>navigate('/forecast/day',{state:{
-                    unit,
-                    day,
-                    condition: conditions[idx],
-                    high: highs[idx],
-                    low: lows[idx],
-                    sunset: sunsets[idx],
-                    sunrise: sunrises[idx]
-                  }})}>
-                    <h2>
-                      {daysOfWeek[new Date(year, month - 1, date).getDay()].substring(0,3)}
-                    </h2>
-                    <WeatherIcon code={conditions[idx]} size={50} />
-                    <p>
-                      High: {highs[idx]}
-                      {unit}
-                    </p>
-                    <p>
-                      Low: {lows[idx]}
-                      {unit}
-                    </p>
-                    <p>Precipitation: {rainChances[idx]}%</p>
-                  </CardActionArea>
-                </Card>
-              </Grid>
-            </ThemeProvider>
-          );
-        })}
-      </Grid>
+      <CardHeader
+        align="center"
+        title={
+          <Typography sx={{ fontWeight: "bold" }} variant="h4">
+            5 Day Forecast
+          </Typography>
+        }
+      />
+      <CardContent>
+        <Grid
+          container
+          direction={"row"}
+          sx={{ justifyContent: "center", alignItems: "stretch" }}
+          spacing={1}
+        >
+          {days?.map((day, idx) => {
+            const [year, month, date] = day.split("-").map(Number);
+            return (
+              <ThemeProvider key={day} theme={getTheme(conditions[idx])}>
+                <Grid size={2}>
+                  <Card
+                    id={`weather-card-day-${idx}`}
+                    variant="outlined"
+                    sx={{
+                      textAlign: "center",
+                      height: "100%",
+                      overflowWrap: "break-word",
+                      hyphens: "auto",
+                      borderColor: "black",
+                      borderWidth: "1px",
+                    }}
+                  >
+                    <CardActionArea
+                      onClick={() =>
+                        navigate("/forecast/day", {
+                          state: {
+                            unit,
+                            day,
+                            condition: conditions[idx],
+                            high: highs[idx],
+                            low: lows[idx],
+                            sunset: sunsets[idx],
+                            sunrise: sunrises[idx],
+                          },
+                        })
+                      }
+                    >
+                      <h2>
+                        {daysOfWeek[
+                          new Date(year, month - 1, date).getDay()
+                        ].substring(0, 3)}
+                      </h2>
+                      <WeatherIcon code={conditions[idx]} size={50} />
+                      <p>
+                        High: {highs[idx]}
+                        {unit}
+                      </p>
+                      <p>
+                        Low: {lows[idx]}
+                        {unit}
+                      </p>
+                      <p>Precipitation: {rainChances[idx]}%</p>
+                    </CardActionArea>
+                  </Card>
+                </Grid>
+              </ThemeProvider>
+            );
+          })}
+        </Grid>
+      </CardContent>
     </Card>
   );
 }

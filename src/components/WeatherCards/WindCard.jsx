@@ -1,4 +1,11 @@
-import { Card, CardHeader, Skeleton, Stack, Typography } from "@mui/material";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  Skeleton,
+  Stack,
+  Typography,
+} from "@mui/material";
 import React from "react";
 import {
   WiDirectionDown,
@@ -62,15 +69,17 @@ export default function WindCard({ speed, direction, unit, isLoading }) {
           </Typography>
         }
       />
-      {windDirection(Number(direction))}
-      <Typography
-        variant="h5"
-        sx={{ fontWeight: "bold", marginBottom: "1rem" }}
-        component={"p"}
-        id="wind-speed"
-      >
-        {speed} {unit}
-      </Typography>
+      <CardContent>
+        {windDirection(Number(direction))}
+        <Typography
+          variant="h5"
+          sx={{ fontWeight: "bold", marginBottom: "1rem" }}
+          component={"p"}
+          id="wind-speed"
+        >
+          {speed} {unit}
+        </Typography>
+      </CardContent>
     </Card>
   );
 }

@@ -4,14 +4,14 @@ const clearPalette = {
   palette: {
     mode: 'light',
     primary: {
-      main: '#40fff9',
+      main: '#80d4ff',
     },
     secondary: {
-      main: '#c37f00',
+      main: '#bbdefb',
     },
     background: {
-      default: '#40a6ff',
-      paper: '#4046ff',
+      default: '#42a5f5',
+      paper: '#1976d2',
     },
   },
 };
