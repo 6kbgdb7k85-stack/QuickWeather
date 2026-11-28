@@ -43,12 +43,11 @@ export default function AppLayout() {
   return (
     <ThemeProvider theme={theme}>
       <Container
-        fixed
+        maxWidth="100%"
         sx={{
           bgcolor: theme.palette.background.default,
-          width: "100%",
-          maxWidth: "100%",
-          paddingBottom: "1rem",
+          minHeight: "100dvh",
+          padding: "0 !important",
         }}
       >
         <AppBar position="static" sx={{ flexGrow: 1, marginBottom: "1rem" }}>
@@ -86,7 +85,7 @@ export default function AppLayout() {
                 Preview Cloudy Theme
               </MenuItem>
             </Menu>
-            <Typography variant="h2" sx={{ flexGrow: 1 }}>
+            <Typography variant="h2" align="center" sx={{ flexGrow: 1 }}>
               Quick Weather
             </Typography>
             <FormControl component={"fieldset"}>
@@ -107,7 +106,7 @@ export default function AppLayout() {
             </FormControl>
             {pathname !== "/dashboard" ? (
               <Button
-                sx={{ color: "text.primary", marginLeft:'1rem' }}
+                sx={{ color: "text.primary", marginLeft: "1rem" }}
                 onClick={() => navigate(-1)}
                 variant="text"
               >
@@ -118,16 +117,18 @@ export default function AppLayout() {
             )}
           </Toolbar>
         </AppBar>
-        <Box sx={{ color: theme.palette.text.primary }}>
-          <Typography variant="h4">{pageName}</Typography>
+        <Box sx={{ padding: "1rem" }}>
+          <Box sx={{ color: theme.palette.text.primary, mb:"1rem" }}>
+            <Typography variant="h4" align="center">{pageName}</Typography>
+          </Box>
+          <Outlet
+            context={{
+              setWeatherTheme: setWeatherCondition,
+              setPageName,
+              is24HrTime,
+            }}
+          />
         </Box>
-        <Outlet
-          context={{
-            setWeatherTheme: setWeatherCondition,
-            setPageName,
-            is24HrTime,
-          }}
-        />
       </Container>
     </ThemeProvider>
   );

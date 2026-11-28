@@ -1,6 +1,7 @@
 import {
   Box,
   Card,
+  CardContent,
   CardHeader,
   Grid,
   Skeleton,
@@ -24,7 +25,7 @@ export default function TempCard({ current, high, low, unit, isLoading }) {
     );
   }
 
-  if ((!current && (!high && !low)) || !unit) {
+  if ((!current && !high && !low) || !unit) {
     return <></>;
   }
 
@@ -39,7 +40,7 @@ export default function TempCard({ current, high, low, unit, isLoading }) {
       .range(["#A5F3FC", "#22C55E", "#EF4444"])
       .clamp(true);
 
-    const roundedTemp = Math.round(temp)
+    const roundedTemp = Math.round(temp);
 
     const style = { color: colorScale(roundedTemp) };
 
@@ -48,37 +49,82 @@ export default function TempCard({ current, high, low, unit, isLoading }) {
 
   return (
     <Card id="temp-card" sx={{ height: "100%", textAlign: "center" }}>
-      <CardHeader title={<Typography sx={{fontWeight:'bold'}} variant="h4">Temperatures</Typography>} />
-      <Grid container>
-        {current ? (
-          <Grid size={12}>
-            <Typography variant="h6" sx={{fontWeight:'bold'}} component={'p'}>Current:</Typography>
-            <Typography variant="h5" sx={{fontWeight:'bold'}} component={'h6'} style={getTempColor(unit,current)}>{Math.round(current)}{unit}</Typography>
-          </Grid>
-        ) : (
-          <></>
-        )}
-        {high && low ? (
-          <>
-            <Grid size={6}>
-              <Typography variant="h6" sx={{fontWeight:'bold'}} component={'p'}>Low:</Typography>
-              <Typography variant="h5" sx={{fontWeight:'bold'}} component={'h6'} style={getTempColor(unit, low)}>
-                {Math.round(low)}
+      <CardHeader
+        title={
+          <Typography sx={{ fontWeight: "bold" }} variant="h4">
+            Temperatures
+          </Typography>
+        }
+      />
+      <CardContent sx={{mt:"1rem"}}>
+        <Grid container>
+          {current ? (
+            <Grid size={12}>
+              <Typography
+                variant="h6"
+                sx={{ fontWeight: "bold" }}
+                component={"p"}
+              >
+                Current:
+              </Typography>
+              <Typography
+                variant="h5"
+                sx={{ fontWeight: "bold" }}
+                component={"h6"}
+                style={getTempColor(unit, current)}
+              >
+                {Math.round(current)}
                 {unit}
               </Typography>
             </Grid>
-            <Grid size={6}>
-              <Typography variant="h6" sx={{fontWeight:'bold'}} component={'p'}>High:</Typography>
-              <Typography variant="h5" sx={{fontWeight:'bold'}} component={'h6'} id="temp-high" style={getTempColor(unit, high)}>
-                {Math.round(high)}
-                {unit}
-              </Typography>
-            </Grid>
-          </>
-        ) : (
-          <></>
-        )}
-      </Grid>
+          ) : (
+            <></>
+          )}
+          {high && low ? (
+            <>
+              <Grid size={6}>
+                <Typography
+                  variant="h6"
+                  sx={{ fontWeight: "bold" }}
+                  component={"p"}
+                >
+                  Low:
+                </Typography>
+                <Typography
+                  variant="h5"
+                  sx={{ fontWeight: "bold" }}
+                  component={"h6"}
+                  style={getTempColor(unit, low)}
+                >
+                  {Math.round(low)}
+                  {unit}
+                </Typography>
+              </Grid>
+              <Grid size={6}>
+                <Typography
+                  variant="h6"
+                  sx={{ fontWeight: "bold" }}
+                  component={"p"}
+                >
+                  High:
+                </Typography>
+                <Typography
+                  variant="h5"
+                  sx={{ fontWeight: "bold" }}
+                  component={"h6"}
+                  id="temp-high"
+                  style={getTempColor(unit, high)}
+                >
+                  {Math.round(high)}
+                  {unit}
+                </Typography>
+              </Grid>
+            </>
+          ) : (
+            <></>
+          )}
+        </Grid>
+      </CardContent>
     </Card>
   );
 }
