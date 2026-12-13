@@ -17,6 +17,7 @@ import {
   WiDirectionUpLeft,
   WiDirectionUpRight,
 } from "weather-icons-react";
+import CardWrapper from "../UtilityComponents/CardWrapper";
 
 const ICON_SIZE = 150;
 
@@ -60,7 +61,7 @@ export default function WindCard({ speed, direction, unit, isLoading }) {
   }
 
   return (
-    <Card id="wind-card" sx={{ height: "100%", textAlign: "center" }}>
+    <CardWrapper id="wind-card" sx={{ height: "100%", textAlign: "center" }}>
       <CardHeader
         id="wind-direction"
         title={
@@ -80,6 +81,6 @@ export default function WindCard({ speed, direction, unit, isLoading }) {
           {speed} {unit}
         </Typography>
       </CardContent>
-    </Card>
+    </CardWrapper>
   );
 }

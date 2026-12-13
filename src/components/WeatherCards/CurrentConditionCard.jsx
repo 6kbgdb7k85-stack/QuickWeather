@@ -6,14 +6,17 @@ import {
   CardHeader,
   Skeleton,
   Typography,
+  useTheme,
 } from "@mui/material";
 import { wmoCodes } from "../../common/constants";
+import CardWrapper from "../UtilityComponents/CardWrapper";
 
 export default function CurrentConditionCard({
   code,
   isLoading,
   isForecast = false,
 }) {
+  const {palette}=useTheme()
   if (isLoading) {
     return (
       <Card sx={{ textAlign: "center", height: "100%" }}>
@@ -27,7 +30,7 @@ export default function CurrentConditionCard({
   }
 
   return (
-    <Card id="current-condition-card" sx={{ textAlign: "center" }}>
+    <CardWrapper id="current-condition-card" sx={{ textAlign: "center"}}>
       <CardHeader
         title={
           <Typography sx={{ fontWeight: "bold" }} variant="h4">
@@ -45,6 +48,6 @@ export default function CurrentConditionCard({
           {wmoCodes[code] || `Unknown weather code ${code}`}
         </Typography>
       </CardContent>
-    </Card>
+    </CardWrapper>
   );
 }

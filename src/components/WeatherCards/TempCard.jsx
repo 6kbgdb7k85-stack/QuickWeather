@@ -11,6 +11,7 @@ import {
 } from "@mui/material";
 import React from "react";
 import { scaleLinear } from "d3-scale";
+import CardWrapper from "../UtilityComponents/CardWrapper";
 
 export default function TempCard({ current, high, low, unit, isLoading }) {
   if (isLoading) {
@@ -48,7 +49,7 @@ export default function TempCard({ current, high, low, unit, isLoading }) {
   }
 
   return (
-    <Card id="temp-card" sx={{ height: "100%", textAlign: "center" }}>
+    <CardWrapper id="temp-card" sx={{ height: "100%", textAlign: "center" }}>
       <CardHeader
         title={
           <Typography sx={{ fontWeight: "bold" }} variant="h4">
@@ -125,6 +126,6 @@ export default function TempCard({ current, high, low, unit, isLoading }) {
           )}
         </Grid>
       </CardContent>
-    </Card>
+    </CardWrapper>
   );
 }
