@@ -7,6 +7,7 @@ import {
   AppBar,
   Box,
   Button,
+  Card,
   Container,
   FormControl,
   FormControlLabel,
@@ -15,6 +16,7 @@ import {
   IconButton,
   Menu,
   MenuItem,
+  Paper,
   Stack,
   Switch,
   Toolbar,
@@ -46,13 +48,15 @@ export default function AppLayout() {
         maxWidth="100%"
         sx={{
           bgcolor: theme.palette.background.default,
-          minHeight: "100dvh",
+          height: "100dvh",
           padding: "0 !important",
+          display: "flex",
+          flexDirection: "column",
         }}
       >
-        <AppBar position="static" sx={{ flexGrow: 1, marginBottom: "1rem" }}>
+        <AppBar position="static">
           <Toolbar>
-            <IconButton onClick={openMenu}>
+            <IconButton color="inherit" onClick={openMenu}>
               <MenuIcon />
             </IconButton>
             <Menu
@@ -85,8 +89,8 @@ export default function AppLayout() {
                 Preview Cloudy Theme
               </MenuItem>
             </Menu>
-            <Typography variant="h2" align="center" sx={{ flexGrow: 1 }}>
-              Quick Weather
+            <Typography variant="h3" align="center" sx={{ flexGrow: 1 }}>
+              QuickWeather
             </Typography>
             <FormControl component={"fieldset"}>
               <FormGroup>
@@ -106,7 +110,7 @@ export default function AppLayout() {
             </FormControl>
             {pathname !== "/dashboard" ? (
               <Button
-                sx={{ color: "text.primary", marginLeft: "1rem" }}
+                sx={{ color: "inherit", marginLeft: "1rem" }}
                 onClick={() => navigate(-1)}
                 variant="text"
               >
@@ -117,9 +121,18 @@ export default function AppLayout() {
             )}
           </Toolbar>
         </AppBar>
-        <Box sx={{ padding: "1rem" }}>
-          <Box sx={{ color: theme.palette.text.primary, mb:"1rem" }}>
-            <Typography variant="h4" align="center">{pageName}</Typography>
+        <Box sx={{ padding: ".5rem", overflow: "scroll", flexGrow: 1 }}>
+          <Box
+            sx={(theme) => ({
+              mb: ".5rem",
+              color: theme.palette.getContrastText(
+                theme.palette.background.default,
+              ),
+            })}
+          >
+            <Typography variant="h5" align="center">
+              <strong>{pageName}</strong>
+            </Typography>
           </Box>
           <Outlet
             context={{
@@ -128,6 +141,23 @@ export default function AppLayout() {
               is24HrTime,
             }}
           />
+        </Box>
+        <Box
+          sx={(theme) => ({
+            width: "100%",
+            backgroundColor: theme.palette.primary.main,
+            borderTop:"1px solid black"
+          })}
+        >
+          <Typography
+            align="center"
+            variant="h6"
+            sx={(theme) => ({
+              color: theme.palette.getContrastText(theme.palette.primary.main),
+            })}
+          >
+            &copy; 2026 Nathan Baggs
+          </Typography>
         </Box>
       </Container>
     </ThemeProvider>

@@ -14,6 +14,7 @@ import { getTheme } from "../../services/utils";
 import WeatherIcon from "../UtilityComponents/WeatherIcon";
 import { daysOfWeek } from "../../common/constants";
 import { useNavigate } from "react-router-dom";
+import CardWrapper from "../UtilityComponents/CardWrapper";
 
 export default function FiveDayForecast({
   unit,
@@ -84,7 +85,7 @@ export default function FiveDayForecast({
   }
 
   return (
-    <Card id="forecast-card" sx={{ paddingBottom: "1rem" }}>
+    <CardWrapper id="forecast-card" sx={{ paddingBottom: "1rem" }}>
       <CardHeader
         align="center"
         title={
@@ -105,7 +106,7 @@ export default function FiveDayForecast({
             return (
               <ThemeProvider key={day} theme={getTheme(conditions[idx])}>
                 <Grid size={2}>
-                  <Card
+                  <CardWrapper
                     id={`weather-card-day-${idx}`}
                     variant="outlined"
                     sx={{
@@ -148,13 +149,13 @@ export default function FiveDayForecast({
                       </p>
                       <p>Precipitation: {rainChances[idx]}%</p>
                     </CardActionArea>
-                  </Card>
+                  </CardWrapper>
                 </Grid>
               </ThemeProvider>
             );
           })}
         </Grid>
       </CardContent>
-    </Card>
+    </CardWrapper>
   );
 }

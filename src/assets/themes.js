@@ -4,13 +4,13 @@ const clearPalette = {
   palette: {
     mode: 'light',
     primary: {
-      main: '#80d4ff',
+      main: '#0284c7',
     },
     secondary: {
       main: '#bbdefb',
     },
     background: {
-      default: '#42a5f5',
+      default: '#AAC8DB',
       paper: '#1976d2',
     },
   },
@@ -30,9 +30,9 @@ const rainyPalette = {
       paper: '#1c46a9',
     },
     text: {
-      primary: 'rgba(255,255,255,0.87)',
-      secondary: 'rgba(255,255,255,0.6)',
-      disabled: 'rgba(255,255,255,0.38)',
+      // primary: 'rgba(255,255,255,0.87)',
+      // secondary: 'rgba(255,255,255,0.6)',
+      // disabled: 'rgba(255,255,255,0.38)',
     },
   },
 };
@@ -52,7 +52,7 @@ const cloudyPalette = {
     },
     divider: 'rgba(0,0,0,0.12)',
     text: {
-      primary: 'rgba(255,255,255,0.87)',
+      // primary: 'rgba(255,255,255,0.87)',
     },
   },
 }

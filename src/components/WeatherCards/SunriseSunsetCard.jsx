@@ -3,6 +3,7 @@ import React from "react";
 import { useOutletContext } from "react-router-dom";
 import { WiSunrise, WiSunset } from "weather-icons-react";
 import { formatTime } from "../../services/utils";
+import CardWrapper from "../UtilityComponents/CardWrapper";
 
 const ICON_SIZE = 100;
 
@@ -11,7 +12,7 @@ export default function SunriseSunsetCard({ sunrise, sunset, is24HrTime }) {
   const sunsetDatetime = new Date(sunset);
 
   return (
-    <Card sx={{ height: "100%" }}>
+    <CardWrapper sx={{ height: "100%" }}>
       <CardHeader
         title={
           <Typography align="center" sx={{ fontWeight: "bold" }} variant="h4">
@@ -43,6 +44,6 @@ export default function SunriseSunsetCard({ sunrise, sunset, is24HrTime }) {
           </Grid>
         </Grid>
       </CardContent>
-    </Card>
+    </CardWrapper>
   );
 }

@@ -7,6 +7,7 @@ import {
   MenuItem,
   Select,
   TextField,
+  useTheme,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import useApi from "../services/useAPI";
@@ -39,6 +40,9 @@ function Dashboard() {
     runApi: getWeather,
   } = useApi("currentWeather");
 
+  const { palette } = useTheme();
+  const contrastColor = palette.getContrastText(palette.background.default);
+
   function handleCityChange(event, newValue) {
     setFormData((prevState) => ({
       ...prevState,
@@ -53,28 +57,28 @@ function Dashboard() {
   useEffect(() => {
     if (searchParams.size > 0) {
       getCities({
-        name: searchParams.get('city'),
+        name: searchParams.get("city"),
         count: 1,
         language: "en",
         format: "json",
       });
-    }else{
-      setInit(false)
+    } else {
+      setInit(false);
     }
   }, []);
 
   useEffect(() => {
     if (cityResponse?.results) {
-      if(init){
+      if (init) {
         const city = {
           label: cityResponse.results[0].name,
           id: cityResponse.results[0].id,
-          ...cityResponse.results[0]
+          ...cityResponse.results[0],
         };
-        const units = searchParams.get('units')
-        setFormData({city: city,units})
-        fetchWeather(city,units)
-        setInit(false)
+        const units = searchParams.get("units");
+        setFormData({ city: city, units });
+        fetchWeather(city, units);
+        setInit(false);
       }
       setCityOptions(
         cityResponse.results.map((city) => ({
@@ -88,8 +92,9 @@ function Dashboard() {
 
   useEffect(() => {
     if (weatherResponse) {
+      console.warn(weatherResponse)
       setWeatherData(weatherResponse);
-      setWeatherTheme(weatherResponse.hourly.weather_code[0]);
+      setWeatherTheme(weatherResponse.current.weather_code);
     }
   }, [weatherResponse]);
 
@@ -120,7 +125,10 @@ function Dashboard() {
       unitParams.precipitation_unit = "inch";
       unitParams.wind_speed_unit = "mph";
     }
-    setSearchParams({ city: `${city.name}, ${city.admin1}, ${city.country}`, units: units });
+    setSearchParams({
+      city: `${city.name}, ${city.admin1}, ${city.country}`,
+      units: units,
+    });
     getWeather({
       latitude: city.latitude,
       longitude: city.longitude,
@@ -142,7 +150,7 @@ function Dashboard() {
         container
         spacing={1}
         columns={{ xs: 4, sm: 4, md: 12 }}
-        sx={{ alignItems: "center", marginBottom: "1rem" }}
+        sx={{ alignItems: "center", marginBottom: ".5rem" }}
       >
         <Grid size={6}>
           <Autocomplete
@@ -163,7 +171,11 @@ function Dashboard() {
                   key={key}
                   {...optionProps}
                   spacing={3}
-                  sx={{ justifyContent: "space-evenly", alignItems: "center" }}
+                  sx={{
+                    justifyContent: "space-evenly",
+                    alignItems: "center",
+                    color: palette.getContrastText(palette.background.paper),
+                  }}
                 >
                   <Grid size={"auto"}>
                     <p>{option.label}</p>
@@ -178,13 +190,32 @@ function Dashboard() {
               );
             }}
             renderInput={(params) => (
-              <TextField required {...params} label="City" />
+              <TextField
+                required
+                {...params}
+                label="City"
+                sx={{
+                  "& input": {
+                    color: contrastColor,
+                  },
+                  "& label": {
+                    color: contrastColor,
+                  },
+                }}
+              />
             )}
           />
         </Grid>
         <Grid size={3}>
           <FormControl fullWidth required>
-            <InputLabel id="units-label">Units</InputLabel>
+            <InputLabel
+              id="units-label"
+              sx={{
+                color: palette.getContrastText(palette.background.default),
+              }}
+            >
+              Units
+            </InputLabel>
             <Select
               label="Units"
               labelId="units-label"
@@ -196,9 +227,26 @@ function Dashboard() {
                   units: e.target.value,
                 }))
               }
+              sx={{
+                color: palette.getContrastText(palette.background.default),
+              }}
             >
-              <MenuItem value={"imp"}>Imperial</MenuItem>
-              <MenuItem value={"met"}>Metric</MenuItem>
+              <MenuItem
+                sx={{
+                  color: palette.getContrastText(palette.background.default),
+                }}
+                value={"imp"}
+              >
+                Imperial
+              </MenuItem>
+              <MenuItem
+                sx={{
+                  color: palette.getContrastText(palette.background.default),
+                }}
+                value={"met"}
+              >
+                Metric
+              </MenuItem>
             </Select>
           </FormControl>
         </Grid>
@@ -247,7 +295,9 @@ function Dashboard() {
             days={weatherData?.daily.time.slice(1)}
             highs={weatherData?.daily.temperature_2m_max.slice(1)}
             lows={weatherData?.daily.temperature_2m_min.slice(1)}
-            rainChances={weatherData?.daily.precipitation_probability_max.slice(1)}
+            rainChances={weatherData?.daily.precipitation_probability_max.slice(
+              1,
+            )}
             unit={weatherData?.daily_units.temperature_2m_max}
             conditions={weatherData?.daily.weather_code.slice(1)}
             isLoading={weatherIsLoading}
