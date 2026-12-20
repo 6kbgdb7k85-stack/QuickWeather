@@ -20,7 +20,7 @@ const rainyPalette = {
   palette: {
     mode: 'light',
     primary: {
-      main: '#876c00',
+      main: '#526bba',
     },
     secondary: {
       main: '#87001b',
@@ -28,11 +28,6 @@ const rainyPalette = {
     background: {
       default: '#001c87',
       paper: '#1c46a9',
-    },
-    text: {
-      // primary: 'rgba(255,255,255,0.87)',
-      // secondary: 'rgba(255,255,255,0.6)',
-      // disabled: 'rgba(255,255,255,0.38)',
     },
   },
 };
@@ -51,9 +46,6 @@ const cloudyPalette = {
       paper: '#5b5b5b',
     },
     divider: 'rgba(0,0,0,0.12)',
-    text: {
-      // primary: 'rgba(255,255,255,0.87)',
-    },
   },
 }
 
