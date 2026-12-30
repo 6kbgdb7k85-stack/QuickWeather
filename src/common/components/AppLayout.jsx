@@ -7,17 +7,13 @@ import {
   AppBar,
   Box,
   Button,
-  Card,
   Container,
   FormControl,
   FormControlLabel,
   FormGroup,
-  FormLabel,
   IconButton,
   Menu,
   MenuItem,
-  Paper,
-  Stack,
   Switch,
   Toolbar,
   Typography,
@@ -89,7 +85,7 @@ export default function AppLayout() {
                 Preview Cloudy Theme
               </MenuItem>
             </Menu>
-            <Typography variant="h3" align="center" sx={{ flexGrow: 1 }}>
+            <Typography variant="h3" sx={{ flexGrow: 1 }}>
               QuickWeather
             </Typography>
             <FormControl component={"fieldset"}>
@@ -146,7 +142,7 @@ export default function AppLayout() {
           sx={(theme) => ({
             width: "100%",
             backgroundColor: theme.palette.primary.main,
-            borderTop:"1px solid black"
+            borderTop: "1px solid black",
           })}
         >
           <Typography
