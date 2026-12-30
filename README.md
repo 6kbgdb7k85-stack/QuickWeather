@@ -23,6 +23,10 @@ Weather application using Open-Meteo API to get weather data from around the wor
 - run npm install and npm run dev
 - refer to usage section
 
+# Testing
+- run `npm test` to execute the unit tests once
+- run `npm run test:watch` to rerun tests as files change
+
 # TODO
 - Trip planner where a user can enter their start and destination city and how long the trip is to get forecast data for the duration of the trip and the different conditions between start and end points on travel days (gotta know what to have easily accessible when you first arrive)
 - Hour by hour forecast for the current day
